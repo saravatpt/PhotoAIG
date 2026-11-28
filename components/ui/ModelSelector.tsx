@@ -29,7 +29,7 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({
       ];
     } else {
       // For image modes
-      return ["gemini-2.5-flash-image-preview", "gemini-3-pro-image-preview", "imagen-4.0-fast-generate-001"];
+      return ["gemini-2.5-flash-image", "gemini-3-pro-image-preview", "gemini-3.1-flash-image"];
     }
   };
 
@@ -40,6 +40,7 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({
     if (model.includes("veo-3.0")) return "Veo 3";
     if (model.includes("veo-2.0")) return "Veo 2";
     if (model.includes("gemini-3-pro-image-preview")) return "Nano Banana Pro";
+    if (model.includes("gemini-3.1-flash-image")) return "Gemini 3.1 Flash Image";
     if (model.includes("gemini-2.5")) return "Gemini 2.5 Flash";
     if (model.includes("imagen-4.0")) return "Imagen 4.0 Fast";
     return model;

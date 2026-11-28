@@ -111,7 +111,7 @@ const VeoStudioContent: React.FC = () => {
     } else {
       // Image modes
       if (selectedModel.includes("veo")) {
-        setSelectedModel("gemini-2.5-flash-image-preview");
+        setSelectedModel("gemini-2.5-flash-image");
       }
     }
   }, [mode, selectedModel]);
