@@ -20,7 +20,7 @@ export async function POST(req: Request) {
 
     const form = await req.formData();
     const prompt = (form.get("prompt") as string) || "";
-    const model = (form.get("model") as string) || "gemini-2.5-flash-image-preview";
+    const model = (form.get("model") as string) || "gemini-2.5-flash-image";
 
     if (!prompt) {
       return NextResponse.json({ error: "Missing prompt" }, { status: 400 });
