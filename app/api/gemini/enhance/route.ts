@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_API_KEY || "");
+const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_API_KEY || process.env.GEMINI_API_KEY || "");
 
 export async function POST(req: NextRequest) {
     try {
         const { prompt, originalPrompt, task } = await req.json();
 
-        if (!process.env.GOOGLE_GEMINI_API_KEY) {
+        if (!process.env.GOOGLE_GEMINI_API_KEY && !process.env.GEMINI_API_KEY) {
             return NextResponse.json(
                 { error: "Gemini API key not configured" },
                 { status: 500 }
@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
         }
 
         // Use gemini-pro or gemini-1.5-flash for better performance/cost if available
-        const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
         let systemInstruction = "";
         if (task === "image_generation") {
